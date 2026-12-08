@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Maehara — Escuchar también es respetar{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="main-shell">
+        <header class="top-header">
+            <nav class="navbar">
+                <a href="{{ url_for('bienvenida') }}" class="brand-link" title="Volver a la portada">
+                    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Maehara">
+                    <span>Maehara</span>
+                </a>
+                <div class="nav-menu">
+                    <a href="{{ url_for('inicio') }}" class="{% if active == 'inicio' %}active{% endif %}">Inicio</a>
+                    <a href="{{ url_for('recursos') }}" class="{% if active == 'recursos' %}active{% endif %}">Recursos</a>
+                    <a href="{{ url_for('situaciones') }}" class="{% if active == 'situaciones' %}active{% endif %}">Situaciones</a>
+                    <a href="{{ url_for('compromiso') }}" class="{% if active == 'compromiso' %}active{% endif %}">Compromiso</a>
+                    <a href="{{ url_for('acuerdos') }}" class="{% if active == 'acuerdos' %}active{% endif %}">Acuerdos</a>
+                    <a href="{{ url_for('english') }}" class="nav-en {% if active == 'en' %}active{% endif %}">English (US)</a>
+                </div>
+            </nav>
+
+            {% block hero %}{% endblock %}
+        </header>
+
+        <main class="page-body">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for msg in messages %}
+                        <div class="alert-box">✦ {{ msg }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="bottom-footer">
+            <div><strong>Maehara</strong> · «Cuando escuchas de verdad, el respeto habla»</div>
+            <div>Escuchar también es respetar · Listen, Dream, Bloom</div>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

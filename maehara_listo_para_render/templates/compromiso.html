@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block hero %}
+<div class="hero-area">
+    <div>
+        <span class="pill-badge badge-berry">04 · Acción y Comunidad</span>
+        <h1>Firma tu compromiso y recibe recordatorios.</h1>
+        <p>Registra tu promesa personal de escucha respetuosa y deja tu correo para que Maehara te envíe recordatorios periódicos.</p>
+    </div>
+    <div class="hero-side-card">
+        <h3 style="font-size:1.4rem; margin-bottom:0.4rem;">Recordatorios Maehara</h3>
+        <p style="font-size:0.88rem;">Cada compromiso queda guardado en nuestra base de datos con envío programado de inspiración.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+{% if ultimo %}
+<div class="card card-soldier" style="margin-bottom:2rem; border:3px solid var(--berry-good);">
+    <span class="pill-badge badge-berry">✦ Certificado Oficial Maehara Generado ✦</span>
+    <h2 style="font-size:2.4rem;">Compromiso activo de {{ ultimo.nombre }}</h2>
+    <p style="font-size:1.1rem; font-style:italic; margin:0.8rem 0;">«{{ ultimo.mensaje }}»</p>
+    <p style="font-size:0.9rem;">Recordatorios programados a: <strong>{{ ultimo.correo }}</strong> ({{ ultimo.frecuencia }})</p>
+</div>
+{% endif %}
+
+<div class="grid-2">
+    <div class="card card-berry">
+        <span class="pill-badge badge-green">Nuevo Registro</span>
+        <h2>Únete al muro de respeto</h2>
+        <form method="POST" action="{{ url_for('compromiso') }}">
+            <div class="form-group">
+                <label>Tu nombre completo</label>
+                <input type="text" name="nombre" class="form-control" placeholder="Ej. Andrea López" required>
+            </div>
+            <div class="form-group">
+                <label>Tu correo electrónico (para recordatorios)</label>
+                <input type="email" name="correo" class="form-control" placeholder="tu.correo@ejemplo.com" required>
+            </div>
+            <div class="form-group">
+                <label>¿Cada cuánto quieres recibir tu recordatorio?</label>
+                <select name="frecuencia" class="form-control">
+                    <option value="Cada semana">Cada semana</option>
+                    <option value="Cada 15 días">Cada 15 días</option>
+                    <option value="Cada mes">Cada mes</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Tu compromiso personal de escucha</label>
+                <textarea name="mensaje" rows="3" class="form-control" placeholder="Ej. Me comprometo a escuchar sin interrumpir a mi familia durante la cena..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-soldier">Guardar Compromiso y Activar Correo →</button>
+        </form>
+
+        <div class="email-preview-card">
+            <span class="pill-badge badge-blue" style="margin-bottom:0.5rem;">Vista previa del correo</span>
+            <p style="font-size:0.85rem; color:var(--text-muted);">
+                <strong>Asunto:</strong> Recordatorio Maehara: Tu compromiso de escucha activa<br>
+                <strong>Mensaje:</strong> «Hola, recuerda nuestro dilema: cuando escuchas de verdad, el respeto habla. Hoy es un gran día para practicar tu compromiso.»
+            </p>
+        </div>
+    </div>
+
+    <div>
+        <h2 style="font-size:2.1rem; color:var(--soldier-green); margin-bottom:1rem;">Compromisos de la Comunidad ({{ compromisos|length }})</h2>
+        {% for c in compromisos %}
+        <div class="card card-cream" style="margin-bottom:1rem; padding:1.3rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.4rem;">
+                <strong style="color:var(--soldier-green); font-size:1.05rem;">{{ c.nombre }}</strong>
+                <span class="pill-badge badge-purple" style="margin:0; font-size:0.7rem;">{{ c.frecuencia }} · {{ c.fecha }}</span>
+            </div>
+            <p style="font-style:italic;">«{{ c.mensaje }}»</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

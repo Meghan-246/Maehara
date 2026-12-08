@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maehara — Escuchar también es respetar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="splash-screen">
+        <div class="splash-card">
+            <div class="splash-logo-frame">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Oficial Maehara">
+                <p style="margin-top:0.9rem; font-weight:700; color:var(--soldier-green); letter-spacing:2px; font-size:0.8rem;">
+                    ✦ LISTEN · DREAM · BLOOM ✦
+                </p>
+            </div>
+            <div>
+                <span class="pill-badge badge-green">Proyecto Maehara · Bienvenida</span>
+                <h1 class="splash-title">Escuchar también es respetar.</h1>
+                <div class="dilemma-quote">
+                    «Nuestro dilema: cuando escuchas de verdad, el respeto habla.»
+                </div>
+                <p style="line-height:1.65; margin-bottom:1.8rem; color:var(--text-dark);">
+                    Bienvenido a nuestro espacio digital de comunicación empática. Explora herramientas reales, practica situaciones cotidianas, firma tu compromiso con recordatorios por correo y construyamos acuerdos más humanos.
+                </p>
+                <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                    <a href="{{ url_for('inicio') }}" class="btn btn-soldier">Entrar al espacio →</a>
+                    <a href="{{ url_for('english') }}" class="btn btn-purple">English Summary (US)</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

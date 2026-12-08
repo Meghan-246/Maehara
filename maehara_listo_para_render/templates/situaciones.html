@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block hero %}
+<div class="hero-area">
+    <div>
+        <span class="pill-badge badge-purple">03 · Práctica en Vivo</span>
+        <h1>Situaciones reales: ¿cómo responderías tú?</h1>
+        <p>Responde las 4 preguntas cotidianas y observa cómo sube tu medidor de escucha empática en tiempo real.</p>
+    </div>
+    <div class="hero-side-card">
+        <h3 style="font-size:1.4rem; margin-bottom:0.4rem;">Simulador Interactivo</h3>
+        <p style="font-size:0.88rem;">Elige un escenario o avanza pregunta por pregunta para poner a prueba tu empatía.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="empathy-meter">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <strong style="color:var(--soldier-green);">Tu progreso en las 4 preguntas:</strong>
+        <span id="texto-empatia" style="font-weight:700; color:var(--dusty-purple);">0% de empatía acumulada</span>
+    </div>
+    <div class="meter-track">
+        <div id="barra-empatia" class="meter-fill"></div>
+    </div>
+</div>
+
+<div class="escenario-group" style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:1.5rem;">
+    <button class="btn btn-soldier" onclick="cargarEscenario(0)">1. Amistad</button>
+    <button class="btn btn-koubai" onclick="cargarEscenario(1)">2. Equipo</button>
+    <button class="btn btn-purple" onclick="cargarEscenario(2)">3. Pareja</button>
+    <button class="btn btn-blue" onclick="cargarEscenario(3)">4. Familia</button>
+</div>
+
+<div id="simulador-box" class="card card-berry" style="margin-bottom:2rem;"></div>
+
+<div class="grid-2">
+    <div class="card card-cream">
+        <span class="pill-badge badge-berry">Lo que bloquea</span>
+        <h3>Respuestas en piloto automático</h3>
+        <p>Interrumpir, comparar («a mí me pasó algo peor»), dar sermones o cambiar de tema hacen que la otra persona sienta que su voz no vale.</p>
+    </div>
+    <div class="card card-soldier">
+        <span class="pill-badge badge-berry">Lo que construye</span>
+        <h3>Respuestas con presencia</h3>
+        <p>Hacer preguntas abiertas («¿cómo te hizo sentir eso?»), sostener la mirada y agradecer la confianza fortalecen cualquier relación.</p>
+    </div>
+</div>
+{% endblock %}

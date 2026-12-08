@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block hero %}
+<div class="hero-area">
+    <div>
+        <span class="pill-badge badge-blue">02 · Herramientas Prácticas</span>
+        <h1>Recursos para una escucha activa y humana.</h1>
+        <p>Técnicas sencillas, frases que abren puertas y nuestro ejercicio guiado de respiración para detener el impulso de interrumpir.</p>
+    </div>
+    <div class="hero-side-card">
+        <h3 style="font-size:1.4rem; margin-bottom:0.4rem;">Regla de Oro</h3>
+        <p style="font-size:0.88rem;">Antes de responder cuando estés molesto o apresurado, regálate 12 segundos de calma.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="breath-box">
+    <div>
+        <span id="paso-respiracion" class="pill-badge badge-purple">Pausa Consciente · 4-4-4</span>
+        <h2 style="font-size:2.3rem; color:var(--soldier-green); margin-bottom:0.6rem;">Respira hondo antes de responder</h2>
+        <p id="texto-respiracion" style="font-size:0.98rem; line-height:1.65; margin-bottom:1.2rem;">
+            Cuando una conversación se pone tensa, nuestro cerebro quiere defenderse o interrumpir. Presiona el botón y sigue el círculo durante 12 segundos para escuchar con serenidad.
+        </p>
+        <button onclick="iniciarPausaConsciente()" class="btn btn-soldier">Iniciar ejercicio «Respira hondo» →</button>
+    </div>
+    <div class="breath-circle-wrap">
+        <div id="circulo-respiracion" class="breath-circle">Respira hondo</div>
+    </div>
+</div>
+
+<div class="filtro-group" style="display:flex; gap:0.7rem; flex-wrap:wrap; margin-bottom:1.6rem;">
+    <button class="btn btn-soldier filtro-btn" onclick="filtrarRecursos('todos', this)">Todos</button>
+    <button class="btn btn-koubai filtro-btn" onclick="filtrarRecursos('tecnicas', this)">Técnicas de Escucha</button>
+    <button class="btn btn-purple filtro-btn" onclick="filtrarRecursos('frases', this)">Frases Empáticas</button>
+    <button class="btn btn-blue filtro-btn" onclick="filtrarRecursos('lenguaje', this)">Lenguaje No Verbal</button>
+</div>
+
+<div class="grid-3">
+    <div class="card card-cream recurso-item" data-cat="tecnicas">
+        <span class="pill-badge badge-green">Técnica 01</span>
+        <h3>La Regla del Parafraseo</h3>
+        <p>Antes de dar tu punto de vista, resume con tus palabras lo que entendiste: <em>«Si te entendí bien, lo que más te dolió fue... ¿es así?»</em>.</p>
+    </div>
+    <div class="card card-berry recurso-item" data-cat="frases">
+        <span class="pill-badge badge-berry">Frase Clave</span>
+        <h3>¿Escucha o Consejo?</h3>
+        <p>Pregunta siempre: <em>«¿Quieres que solo te escuche para desahogarte o te gustaría que pensemos juntos en una solución?»</em>.</p>
+    </div>
+    <div class="card card-blue recurso-item" data-cat="lenguaje">
+        <span class="pill-badge badge-blue">Presencia</span>
+        <h3>Cero Pantallas</h3>
+        <p>Voltear el celular boca abajo y girar el cuerpo hacia quien habla comunica más respeto que mil palabras.</p>
+    </div>
+    <div class="card card-mauve recurso-item" data-cat="tecnicas">
+        <span class="pill-badge badge-green">Técnica 02</span>
+        <h3>Silencio de 3 Segundos</h3>
+        <p>Cuando la otra persona termine de hablar, espera 3 segundos antes de responder. Muchas veces ahí es cuando se anima a decir lo más importante.</p>
+    </div>
+    <div class="card card-purple recurso-item" data-cat="frases">
+        <span class="pill-badge badge-purple">Validación</span>
+        <h3>Validar sin Juzgar</h3>
+        <p>Cambia el <em>«No llores por eso»</em> por <em>«Tiene todo el sentido que te sientas así, estoy aquí contigo»</em>.</p>
+    </div>
+    <div class="card card-cream recurso-item" data-cat="lenguaje">
+        <span class="pill-badge badge-berry">Tono y Mirada</span>
+        <h3>Tono Sereno</h3>
+        <p>Mantener una postura abierta (sin cruzar brazos) y asentir suavemente reduce la ansiedad de quien se está abriendo.</p>
+    </div>
+</div>
+
+<h2 style="font-size:2.1rem; color:var(--soldier-green); margin-bottom:1rem;">Guía rápida: Qué evitar vs. Qué decir</h2>
+<div class="table-responsive">
+    <table class="compare-table">
+        <thead>
+            <tr>
+                <th>✕ Frase que bloquea la escucha</th>
+                <th>✓ Alternativa respetuosa Maehara</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>«No exageres, no es para tanto.»</td>
+                <td>«Veo que esto te afectó mucho, cuéntame más si quieres.»</td>
+            </tr>
+            <tr>
+                <td>«A mí me pasó algo mucho peor...»</td>
+                <td>«Gracias por confiar en mí para contármelo.»</td>
+            </tr>
+            <tr>
+                <td>«Lo que tienes que hacer es...»</td>
+                <td>«¿Te gustaría escuchar una idea o prefieres que solo te acompañe?»</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}

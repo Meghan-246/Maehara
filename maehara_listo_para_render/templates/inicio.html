@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block hero %}
+<div class="hero-area">
+    <div>
+        <span class="pill-badge badge-berry">01 · Página Principal</span>
+        <h1>Cuando escuchas de verdad, el respeto habla.</h1>
+        <p>Maehara nace para recordar que oír es un acto biológico, pero escuchar es una decisión consciente de amor, atención y respeto hacia la historia del otro.</p>
+    </div>
+    <div class="hero-side-card">
+        <h3 style="font-size:1.5rem; margin-bottom:0.5rem;">Nuestro Dilema</h3>
+        <p style="font-size:0.9rem;">La mayoría de las personas no escuchan para entender; escuchan para contestar. Aquí cambiamos esa regla.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="grid-4">
+    <div class="card card-berry">
+        <div class="stat-number" style="color:var(--soldier-green);">85%</div>
+        <p><strong>De lo que aprendemos</strong> ocurre cuando guardamos silencio activo y observamos.</p>
+    </div>
+    <div class="card card-mauve">
+        <div class="stat-number">12 seg</div>
+        <p><strong>Tiempo promedio</strong> que tarda una persona en interrumpir a otra antes de que termine.</p>
+    </div>
+    <div class="card card-blue">
+        <div class="stat-number" style="color:var(--soldier-green);">3x</div>
+        <p><strong>Más confianza</strong> se genera en equipos y familias cuando se validan emociones.</p>
+    </div>
+    <div class="card card-purple">
+        <div class="stat-number" style="color:var(--soldier-green);">100%</div>
+        <p><strong>Transformador</strong> cuando aplicas los 4 acuerdos básicos de Maehara cada día.</p>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card card-cream">
+        <span class="pill-badge badge-green">Nuestra Filosofía</span>
+        <h2>¿Por qué Maehara?</h2>
+        <p style="margin-bottom:1rem;">Inspirado en la serenidad de la flor de loto que florece incluso en aguas turbulentas, <strong>Maehara</strong> representa un refugio donde nadie es juzgado por expresar lo que siente.</p>
+        <p>Creemos que la paz cotidiana empieza en conversaciones pequeñas: en el salón de clases, en la mesa familiar, con tu pareja o en tu grupo de amigos.</p>
+    </div>
+    <div class="card card-koubai">
+        <span class="pill-badge badge-green">Explora el sitio</span>
+        <h2>¿Qué encontrarás aquí?</h2>
+        <ul style="line-height:1.9; padding-left:1.2rem; font-size:0.95rem;">
+            <li><strong>Recursos:</strong> Ejercicio guiado «Respira hondo», técnicas y tabla comparativa.</li>
+            <li><strong>Situaciones:</strong> Simulador interactivo con 4 preguntas reales y medidor de empatía.</li>
+            <li><strong>Compromiso:</strong> Firma tu promesa con vista previa y recordatorios a tu correo.</li>
+            <li><strong>Acuerdos:</strong> Reglas de oro y autodiagnóstico de escucha consciente.</li>
+        </ul>
+    </div>
+</div>
+
+<div class="grid-3">
+    <div class="card card-blue">
+        <span class="pill-badge badge-blue">Pilar 01</span>
+        <h3>Presencia Total</h3>
+        <p>Regalar tu atención sin distracciones digitales es el regalo más valioso hoy.</p>
+    </div>
+    <div class="card card-purple">
+        <span class="pill-badge badge-purple">Pilar 02</span>
+        <h3>Cero Juicios</h3>
+        <p>Escuchar sin preparar un ataque ni minimizar lo que el otro experimenta.</p>
+    </div>
+    <div class="card card-mauve">
+        <span class="pill-badge badge-green">Pilar 03</span>
+        <h3>Empatía Activa</h3>
+        <p>Preguntar antes de aconsejar y acompañar con calidez humana.</p>
+    </div>
+</div>
+
+<div class="card card-berry" style="margin-top:1rem;">
+    <div class="grid-2" style="margin-bottom:0; align-items:center;">
+        <div>
+            <span class="pill-badge badge-purple">Buzón Abierto</span>
+            <h2>¿Nos quieres ayudar a mejorar algo?</h2>
+            <p>Tu opinión hace crecer este proyecto. Si tienes una idea, una situación que quieras agregar o un consejo para el equipo, escríbenos aquí mismo.</p>
+        </div>
+        <form method="POST" action="{{ url_for('inicio') }}">
+            <div class="form-group">
+                <label>Tu nombre o apodo</label>
+                <input type="text" name="nombre_sug" class="form-control" placeholder="Ej. Valeria G." required>
+            </div>
+            <div class="form-group">
+                <label>¿Qué podemos mejorar o agregar?</label>
+                <textarea name="mensaje_sug" rows="3" class="form-control" placeholder="Escribe aquí tu sugerencia..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-soldier">Enviar sugerencia al equipo →</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

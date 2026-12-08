@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block hero %}
+<div class="hero-area">
+    <div>
+        <span class="pill-badge badge-green">05 · Reglas de Convivencia</span>
+        <h1>Acuerdos fundamentales para dialogar con respeto.</h1>
+        <p>Pactos claros que cualquier grupo, aula, pareja o familia puede adoptar para garantizar que todos sean escuchados.</p>
+    </div>
+    <div class="hero-side-card">
+        <h3 style="font-size:1.4rem; margin-bottom:0.4rem;">4 Pilares de Oro</h3>
+        <p style="font-size:0.88rem;">Sin acuerdos explícitos, el ruido gana. Con acuerdos claros, florece la confianza.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="grid-2">
+    <div class="card card-berry">
+        <span class="pill-badge badge-green">Acuerdo 01</span>
+        <h3>No interrumpir ni completar frases</h3>
+        <p>Permitimos que cada persona termine su idea a su propio ritmo, sin robarle la palabra ni adelantarnos a concluir por ella.</p>
+    </div>
+    <div class="card card-mauve">
+        <span class="pill-badge badge-green">Acuerdo 02</span>
+        <h3>No minimizar emociones</h3>
+        <p>Evitamos frases como «no es para tanto» o «estás exagerando». Todo sentimiento merece ser escuchado con seriedad.</p>
+    </div>
+    <div class="card card-blue">
+        <span class="pill-badge badge-blue">Acuerdo 03</span>
+        <h3>Pedir permiso antes de aconsejar</h3>
+        <p>Entendemos que desahogarse no siempre significa pedir ayuda técnica. Preguntamos qué necesita el otro antes de opinar.</p>
+    </div>
+    <div class="card card-purple">
+        <span class="pill-badge badge-purple">Acuerdo 04</span>
+        <h3>Confidencialidad y cuidado</h3>
+        <p>Lo que alguien nos confía en un momento vulnerable se respeta y se protege; nunca se usa en su contra después.</p>
+    </div>
+</div>
+
+<div class="card card-cream">
+    <span class="pill-badge badge-berry">Autodiagnóstico Rápido</span>
+    <h2>¿Qué tan buen oyente eres hoy?</h2>
+    <p style="margin-bottom:1rem;">Marca los hábitos que aplicaste en tus conversaciones de hoy:</p>
+    <div style="display:grid; gap:0.7rem; margin-bottom:1.2rem;">
+        <label><input type="checkbox" class="check-acuerdo"> Dejé mi teléfono de lado mientras alguien me hablaba.</label>
+        <label><input type="checkbox" class="check-acuerdo"> Escuché sin interrumpir hasta que la otra persona terminó.</label>
+        <label><input type="checkbox" class="check-acuerdo"> Validé cómo se sentía la otra persona antes de dar mi opinión.</label>
+        <label><input type="checkbox" class="check-acuerdo"> Hice una pregunta abierta para entender mejor su punto de vista.</label>
+        <label><input type="checkbox" class="check-acuerdo"> Mantuve un tono de voz calmado incluso en un desacuerdo.</label>
+    </div>
+    <button onclick="calcularTestAcuerdos()" class="btn btn-soldier">Evaluar mi escucha de hoy</button>
+    <div id="resultado-test" class="alert-box" style="display:none; margin-top:1rem;"></div>
+</div>
+{% endblock %}
